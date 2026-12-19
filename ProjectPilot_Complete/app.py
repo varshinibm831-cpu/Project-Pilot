@@ -10,7 +10,24 @@ app = Flask(__name__)
 app.secret_key = "ProjectPilot_Final_2026"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB = "/tmp/projectpilot.db"
+
+from flask import Flask, request, redirect, url_for, session, render_template_string
+from urllib.parse import quote_plus
+from html import escape
+import sqlite3
+import os
+import hashlib
+import tempfile
+from datetime import datetime
+
+app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "ProjectPilot_Final_2026")
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Vercel writable temporary database location
+DB_DIR = tempfile.gettempdir()
+DB = os.path.join(DB_DIR, "projectpilot.db")
 
 
 # =========================================================
