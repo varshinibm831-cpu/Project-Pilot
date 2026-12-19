@@ -10,7 +10,7 @@ app = Flask(__name__)
 app.secret_key = "ProjectPilot_Final_2026"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB = os.path.join(BASE_DIR, "projectpilot.db")
+DB = "/tmp/projectpilot.db"
 
 
 # =========================================================
